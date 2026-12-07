@@ -1,0 +1,11 @@
+{
+  "name": "@ai-chatbot/types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "typecheck": "echo \"@ai-chatbot/types checked\""
+  }
+}

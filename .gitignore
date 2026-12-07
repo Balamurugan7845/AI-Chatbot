@@ -1,27 +1,38 @@
-# Node / Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/.env
+# Dependencies
+node_modules/
+.pnpm-store/
 
-# Python / Backend
-backend/venv/
-backend/__pycache__/
-backend/*.pyc
-backend/.env
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
 
-# General
+# Environment variables & secrets
 .env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env
+
+# Build outputs & caches
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Logs
 *.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor & OS
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# Historical snapshots (never use as active source)
+.history/

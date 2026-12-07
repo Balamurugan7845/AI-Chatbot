@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pymongo
+dnspython
+python-dotenv
+passlib[bcrypt]
+PyJWT
+google-genai
+certifi
+email-validator
+bcrypt

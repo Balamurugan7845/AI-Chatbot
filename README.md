@@ -1,252 +1,230 @@
-# 🤖 AI Chatbot (Full Stack)
+# 🤖 AI Chatbot Monorepo
 
-A modern AI chatbot built with:
-
-* ⚛️ React + Tailwind (Frontend)
-* ⚡ FastAPI (Backend)
-* 🧠 Gemini API (AI Model)
-* 🍃 MongoDB (Database)
-* 🔐 JWT Authentication
+A full-stack AI Chatbot application restructured into a scalable **PNPM + Turborepo** monorepo, preserving the **FastAPI** backend, **React + Vite** frontend, **MongoDB** persistence, **JWT** authentication, and **Google Gemini** streaming integration.
 
 ---
 
-## 🚀 Features
+## 1. Project Overview
 
-* 🔐 User Authentication (Login/Register)
-* 💬 Real-time AI Chat (Streaming)
-* 📁 Chat History (Local Storage)
-* ⚡ Typing Indicator
-* 🧠 Structured AI Responses (Title, Points, Sections)
-* 📱 Responsive UI (Mobile + Desktop)
-* 🚫 Rate Limiting (Daily usage control)
-* 🔓 Logout with Token Blacklisting
+- **Authentication & Sessions**: User registration, login, bcrypt password hashing, JWT access tokens, single-active-session enforcement, and token blacklisting on logout.
+- **Real-time AI Chat**: Streaming responses powered by Google Gemini (`gemini-2.5-flash`) with response format detection (`structured`, `bullet`, `paragraph`, `default`) and per-user rate limiting.
+- **Chat Interface**: Responsive desktop/mobile layout with sidebar session history (`localStorage`), typing indicator, stop-generation control, and copy-to-clipboard.
 
 ---
 
-## 📁 Project Structure
+## 2. Architecture
 
-```
-├── 📁 backend
-│   ├── 📁 routes
-│   │   └── 🐍 chat.py
-│   ├── 🐍 auth.py
-│   ├── 🐍 database.py
-│   ├── 🐍 main.py
-│   ├── 🐍 models.py
-│   ├── 📄 requirements.txt
-│   └── 🐍 schemas.py
-├── 📁 frontend
-│   ├── 📁 public
-│   │   ├── 🖼️ favicon.svg
-│   │   └── 🖼️ icons.svg
-│   ├── 📁 src
-│   │   ├── 📁 api
-│   │   │   ├── 📄 config.js
-│   │   │   └── 📄 index.js
-│   │   ├── 📁 assets
-│   │   │   ├── 🖼️ hero.png
-│   │   │   ├── 🖼️ react.svg
-│   │   │   └── 🖼️ vite.svg
-│   │   ├── 📁 components
-│   │   │   ├── 📄 ChatWindow.jsx
-│   │   │   ├── 📄 MessageBubble.jsx
-│   │   │   ├── 📄 ProtectedRoute.jsx
-│   │   │   ├── 📄 Sidebar.jsx
-│   │   │   └── 📄 TypingIndicator.jsx
-│   │   ├── 📁 pages
-│   │   │   ├── 📄 AuthPage.jsx
-│   │   │   ├── 📄 Chat.jsx
-│   │   │   ├── 📄 ChatLayout.jsx
-│   │   │   ├── 📄 Login.jsx
-│   │   │   └── 📄 Register.jsx
-│   │   ├── 📄 App.jsx
-│   │   ├── 📄 api.js
-│   │   ├── 🎨 index.css
-│   │   └── 📄 main.jsx
-│   ├── 📝 README.md
-│   ├── 📄 eslint.config.js
-│   ├── 🌐 index.html
-│   ├── ⚙️ package-lock.json
-│   ├── ⚙️ package.json
-│   ├── 📄 postcss.config.js
-│   └── 📄 vite.config.js
-├── ⚙️ .gitignore
-├── 📝 README.md
-└── 📄 start.bat
+- `apps/api`: Python FastAPI backend organized by routes, middleware, services, repositories, models, schemas, and core config/database/security.
+- `apps/web`: React 19 + Vite 8 + Tailwind CSS v4 frontend organized by pages, feature/layout/common components, services, and styles.
+- `packages/config`: Shared ESLint base configuration (`@ai-chatbot/config`).
+- `packages/types`: Shared TypeScript interfaces aligned with FastAPI Pydantic schemas (`@ai-chatbot/types`).
+- `packages/utils`: Shared frontend utilities (`@ai-chatbot/utils`).
+
+---
+
+## 3. Folder Structure
+
+```text
+ai-chatbot/
+├── apps/
+│   ├── api/
+│   │   ├── app/
+│   │   │   ├── api/routes/       # auth.py, chat.py, health.py
+│   │   │   ├── core/             # config.py, database.py, security.py
+│   │   │   ├── middleware/       # auth.py (Bearer JWT dependency)
+│   │   │   ├── models/           # domain.py
+│   │   │   ├── repositories/     # user, session, chat repositories
+│   │   │   ├── schemas/          # auth.py, chat.py
+│   │   │   ├── services/         # auth_service.py, chat_service.py, rate_limiter.py
+│   │   │   └── main.py           # FastAPI entry point
+│   │   ├── tests/                # unittest suite (test_api.py)
+│   │   ├── Dockerfile
+│   │   ├── main.py               # Compatibility entry point
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── requirements.txt
+│   └── web/
+│       ├── public/
+│       ├── src/
+│       │   ├── assets/
+│       │   ├── components/
+│       │   │   ├── chat/         # ChatWindow, MessageBubble, TypingIndicator
+│       │   │   ├── common/       # ProtectedRoute
+│       │   │   └── layout/       # Sidebar
+│       │   ├── pages/            # AuthPage, Chat, ChatLayout, Login, Register
+│       │   ├── services/         # config.js, chatApi.js
+│       │   ├── styles/           # index.css
+│       │   ├── App.jsx
+│       │   ├── api.js
+│       │   └── main.jsx
+│       ├── Dockerfile
+│       ├── eslint.config.js
+│       ├── index.html
+│       ├── package.json
+│       └── vite.config.js
+├── packages/
+│   ├── config/                   # Shared ESLint configuration
+│   ├── types/                    # Shared TypeScript API contracts
+│   └── utils/                    # Shared frontend utility helpers
+├── infrastructure/
+│   └── docker/nginx.conf
+├── docs/
+│   ├── architecture/overview.md
+│   ├── api/endpoints.md
+│   ├── database/schema.md
+│   └── deployment/render-and-docker.md
+├── scripts/
+│   └── run-python.mjs            # Cross-platform .venv Python runner
+├── .github/workflows/ci.yml
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── LICENSE
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+├── render.yaml
+├── start.bat
+└── turbo.json
 ```
 
 ---
 
-## ⚙️ Setup Instructions
+## 4. Technology Stack
 
-### 🔹 1. Clone the Repository
+- **Backend**: Python 3.13, FastAPI, Uvicorn, PyMongo, PyJWT, bcrypt, Google GenAI SDK (`google-genai`), Pydantic
+- **Frontend**: React 19, Vite 8, Tailwind CSS v4, React Router v7, Framer Motion, Axios, Lucide React
+- **Database**: MongoDB (Atlas / standard MongoDB)
+- **Monorepo**: pnpm workspaces (`10.15.0`) + Turborepo (`2.x`)
+- **Containers & CI**: Docker, Docker Compose, Nginx, GitHub Actions, Render
 
-```
-https://github.com/Balamurugan7845/AI-Chatbot.git
+---
+
+## 5. Prerequisites
+
+- **Node.js** `>= 20` (tested with `v24.20.0`)
+- **pnpm** `10.15.0` (`corepack enable`)
+- **Python** `3.13`
+- **MongoDB** URI (MongoDB Atlas or local)
+- **Google Gemini API Key**
+- **Docker** (optional, for containerized builds)
+
+---
+
+## 6. Installation
+
+```bash
+git clone https://github.com/Balamurugan7845/AI-Chatbot.git
 cd ai-chatbot
+pnpm install
 ```
 
 ---
 
-### 🔹 2. Backend Setup
+## 7. Backend Setup (`apps/api`)
 
-```
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-```
+```bash
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+# source .venv/bin/activate
 
-#### 📄 Create `.env`
-
-```
-JWT_SECRET=your_secret_key
-MONGO_URI=your_mongodb_uri
-GEMINI_API_KEY=your_api_key
+pip install -r apps/api/requirements.txt
 ```
 
 ---
 
-### 🔹 3. Frontend Setup
+## 8. Frontend Setup (`apps/web`)
 
-```
-cd ../frontend
-npm install
-```
+Frontend workspace dependencies are installed at the root via `pnpm install`.
 
 ---
 
-## ▶️ Run the Project
+## 9. Environment Configuration
 
-### 🔥 Option 1: Using Batch Script (Recommended)
+Copy `.env.example` into app-specific environment files (never commit `.env` files):
 
-Double-click:
+- **Backend (`apps/api/.env`)**:
+  - `MONGO_URI`: MongoDB connection string
+  - `DB_NAME`: Database name (default: `chatbot`)
+  - `JWT_SECRET`: Secret key for access tokens
+  - `JWT_REFRESH_SECRET`: Secret key for refresh tokens
+  - `GEMINI_API_KEY`: Google Gemini API key
+  - `MAX_REQUESTS`: Per-user request limit (default: `5`)
+  - `CORS_ORIGINS`: Comma-separated allowed origins (default: `*` for dev)
 
-```
-start.bat
-```
-
----
-
-### 🔥 Option 2: Manual Run
-
-#### Backend
-
-```
-cd backend
-venv\Scripts\activate
-uvicorn main:app --reload
-```
-
-#### Frontend
-
-```
-cd frontend
-npm run dev
-```
+- **Frontend (`apps/web/.env`)**:
+  - `VITE_API_URL`: Public backend URL (e.g., `http://localhost:8000`)
 
 ---
 
-## 🌐 App URLs
+## 10. Database Setup
 
-* Frontend → http://localhost:5173
-* Backend → http://localhost:8000
+On startup, `apps/api/app/core/database.py` connects to MongoDB and ensures indexes on:
 
----
-
-## 🔐 Authentication
-
-* JWT-based authentication
-* Tokens stored in localStorage
-* Logout uses token blacklist (MongoDB)
+- `users`: unique index on `email`
+- `chats`: indexes on `user` and `created_at` (descending)
+- `blacklist`: unique index on `token` and TTL index on `created_at` (`expireAfterSeconds=86400`)
+- `sessions`: unique index on `email`
 
 ---
 
-## 🧠 AI Response Format
+## 11. Development Commands
 
-The chatbot supports structured responses like:
+Run from the repository root:
 
-```
-Title
-Computer
-
-Definition
-A computer is an electronic device...
-
-Key Characteristics
-• Programmable
-• Electronic
-• Data processing
-
-Core Functions
-• Input
-• Processing
-• Storage
-• Output
+```bash
+pnpm dev          # Start both API and Web via Turborepo
+pnpm dev:api      # Start FastAPI on http://localhost:8000
+pnpm dev:web      # Start Vite dev server on http://localhost:5173
+pnpm build        # Build frontend and compile-check Python backend
+pnpm lint         # Run ESLint, Node syntax check, and Python compileall
+pnpm test         # Run backend unittest suite and package unit tests
+pnpm typecheck    # Run workspace typechecks
+pnpm clean        # Remove build and cache artifacts
 ```
 
----
-
-## 📱 Responsive Design
-
-* Desktop: Sidebar always visible
-* Mobile: Sidebar toggle with overlay
+On Windows, you can also run `start.bat`.
 
 ---
 
-## 🚀 Deployment
+## 12. Testing
 
-### Backend → Render
-
-### Frontend → Vercel
-
-### Database → MongoDB Atlas
+- **Run all workspace tests**: `pnpm test`
+- **Backend only**: `pnpm --filter @ai-chatbot/api test` (uses `TESTING=1` with mocked repositories/GenAI client in `apps/api/tests/test_api.py`)
+- **Frontend build & lint**: `pnpm --filter @ai-chatbot/web build` and `pnpm --filter @ai-chatbot/web lint`
 
 ---
 
-## ⚠️ Common Issues
+## 13. Docker Setup
 
-### ❌ 401 Unauthorized
+Build and start both services with Docker Compose:
 
-* Token missing or expired
+```bash
+docker compose up --build
+```
 
-### ❌ CORS Error
-
-* Add frontend URL in backend CORS config
-
-### ❌ Streaming Not Working
-
-* Ensure `StreamingResponse` is used
+- Backend API: `http://localhost:8000` (health check at `/health`)
+- Frontend Web: `http://localhost:5173`
 
 ---
 
-## 🛠️ Tech Stack
+## 14. Render Deployment
 
-* FastAPI
-* React (Vite)
-* Tailwind CSS
-* MongoDB
-* Gemini API
-* JWT Auth
+`render.yaml` configures the backend service at `rootDir: apps/api`:
 
----
+- **Build command**: `pip install -r requirements.txt`
+- **Start command**: `uvicorn app.main:app --host 0.0.0.0 --port 10000`
+- **Health check**: `/health`
 
-## 📌 Future Improvements
-
-* 🔄 Refresh Token System
-* 📊 Usage Dashboard
-* 💳 Subscription Plans
-* 🧠 Markdown Rendering
-* 📁 Chat Sync with Database
+Set `MONGO_URI`, `DB_NAME`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `GEMINI_API_KEY`, `MAX_REQUESTS`, and `CORS_ORIGINS` in the Render environment settings.
 
 ---
 
-## 👨‍💻 Author
+## 15. Troubleshooting
 
-Bala
-
----
-
-## ⭐ Support
-
-If you like this project, give it a ⭐ on GitHub!
+- **`401 Unauthorized`**: Ensure the Bearer token is present and has not been invalidated by a newer login or `/logout`.
+- **CORS errors**: Set `CORS_ORIGINS` in `apps/api/.env` to match your frontend origin (e.g., `http://localhost:5173`).
+- **`GEMINI_API_KEY` or `MONGO_URI` missing**: Verify `apps/api/.env` exists or the variables are exported in your environment.
+- **Python not found by pnpm**: Ensure `.venv` exists at the repository root or `python` is on your `PATH`.

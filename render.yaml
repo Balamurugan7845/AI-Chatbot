@@ -2,6 +2,7 @@ services:
   - type: web
     name: ai-chatbot-backend
     env: python
-    rootDir: backend
+    rootDir: apps/api
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port 10000
+    healthCheckPath: /health

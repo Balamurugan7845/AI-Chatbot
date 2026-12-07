@@ -1,0 +1,14 @@
+{
+  "name": "@ai-chatbot/utils",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "lint": "node --check src/index.js",
+    "test": "node --test"
+  }
+}
